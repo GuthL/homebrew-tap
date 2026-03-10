@@ -1,22 +1,22 @@
 class Keyclaw < Formula
   desc "Local MITM proxy that keeps secrets out of LLM traffic"
   homepage "https://github.com/GuthL/KeyClaw"
-  version "0.1.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/GuthL/KeyClaw/releases/download/v0.1.0/keyclaw-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "34fa4c0245122477d3162cbab05094e6311ebbf0f1675bd900d231d40e5f4bd6"
+      url "https://github.com/GuthL/KeyClaw/releases/download/v0.2.1/keyclaw-v0.2.1-aarch64-apple-darwin.tar.gz"
+      sha256 "3346a1172611df104655f08379b143de0724265b047d604d400f7ce9dc3b9964"
     else
-      url "https://github.com/GuthL/KeyClaw/releases/download/v0.1.0/keyclaw-v0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "07858fd7e1150dbbe6a61302f2030a4a952fd65c655ef55709a7d124fa47325e"
+      url "https://github.com/GuthL/KeyClaw/releases/download/v0.2.1/keyclaw-v0.2.1-x86_64-apple-darwin.tar.gz"
+      sha256 "2d409fb97614e7b41ac014e4d84d96e1ead76c8cbe8419237993e75671ad21ae"
     end
   end
 
   on_linux do
-    url "https://github.com/GuthL/KeyClaw/releases/download/v0.1.0/keyclaw-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "065a3ad70460a4c7d9c72b15b66407116c94e36b2b5ab513f12ea99b66e53df3"
+    url "https://github.com/GuthL/KeyClaw/releases/download/v0.2.1/keyclaw-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "c2138aab1c823bc5c7943bf548423213dc77a155604482a821bec5c58c38d631"
   end
 
   def install
@@ -24,6 +24,6 @@ class Keyclaw < Formula
   end
 
   test do
-    assert_match "keyclaw", shell_output("#{bin}/keyclaw --help")
+    assert_match version.to_s, shell_output("#{bin}/keyclaw --version")
   end
 end
